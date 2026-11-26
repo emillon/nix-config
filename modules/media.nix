@@ -8,6 +8,7 @@
     mpv
     mkvtoolnix-cli
     pirate-get
+    rclone
     yt-dlp
     ytdl-nfo
   ];
