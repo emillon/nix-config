@@ -6,7 +6,6 @@
     ./eza.nix
     ./gh.nix
     ./git.nix
-    ./homebrew.nix
     ./nvim.nix
     ./secretive.nix
     ./zsh.nix
