@@ -37,6 +37,7 @@
       homeManagerModules = {
         common = import ./modules/common;
         dev = import ./modules/dev;
+        ocaml = import ./modules/ocaml;
       };
 
       homeConfigurations =
