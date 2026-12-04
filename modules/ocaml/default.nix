@@ -36,6 +36,7 @@ let
 in
 {
   programs.neovim = {
+    withPython3 = true;
     plugins = with pkgs.vimPlugins; [
       (nvim-treesitter.withPlugins (p:
         [
