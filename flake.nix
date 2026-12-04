@@ -20,10 +20,15 @@
         overlays = [ (import ./overlay.nix) ];
         config.allowUnfree = true;
       };
+      homeConfigurations =
+        (import ./home.nix) { inherit home-manager pkgsFor; };
     in
     flake-utils.lib.eachDefaultSystem
       (system:
-      let pkgs = pkgsFor system; in
+      let
+        pkgs = pkgsFor system;
+        inherit (pkgs) lib;
+      in
       {
         formatter = pkgs.nixpkgs-fmt;
         devShells.default = pkgs.mkShell {
@@ -32,6 +37,9 @@
             pkgs.prek
           ];
         };
+        checks = lib.mapAttrs (_: cfg: cfg.activationPackage) (
+          lib.filterAttrs (_: cfg: cfg.pkgs.stdenv.hostPlatform.system == system) homeConfigurations
+        );
       })
     // {
       homeManagerModules = {
@@ -40,7 +48,6 @@
         ocaml = import ./modules/ocaml;
       };
 
-      homeConfigurations =
-        (import ./home.nix) { inherit home-manager pkgsFor; };
+      inherit homeConfigurations;
     };
 }

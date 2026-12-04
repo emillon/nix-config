@@ -6,24 +6,19 @@ on:
   pull_request:
 
 jobs:
-  build:
+  check:
     strategy:
       matrix:
-        setup:
-          - os: ubuntu-latest
-            target: etienne
-          - os: macos-latest
-            target: etienne
-          - os: ubuntu-latest
-            target: etienne@delpech
-    runs-on: ${{ matrix.setup.os }}
+        os:
+          - ubuntu-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@v20
         with:
           determinate: true
-      - run: mkdir -p ~/.local/state/nix/profiles
-      - name: Build HM environment
-        run: nix run home-manager/release-23.05 -- build --flake .#${{ matrix.setup.target }}
+      - name: Run flake checks
+        run: nix flake check
