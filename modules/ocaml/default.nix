@@ -46,7 +46,6 @@ in
         ]))
     ] ++ map pkgs.neovimUtils.grammarToPlugin [ cramGrammar duneGrammar mldGrammar ]
     ;
-    extraConfig = builtins.readFile ./nvim.vim;
     initLua = builtins.readFile ./nvim.lua;
   };
 

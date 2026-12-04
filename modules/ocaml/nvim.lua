@@ -4,7 +4,12 @@ vim.filetype.add({extension = {
     mly = 'menhir',
 }})
 
-if vim.fn.isdirectory(vim.g.merlindir) == 0 then
+local ocamlmerlin = vim.fn.exepath('ocamlmerlin')
+local merlindir = ocamlmerlin ~= '' and (vim.fs.dirname(ocamlmerlin) .. '/../share/merlin/vim') or ''
+
+if vim.fn.isdirectory(merlindir) == 1 then
+  vim.opt.runtimepath:append(merlindir)
+else
   if vim.fn.executable('ocamllsp') == 1 then
     vim.lsp.enable('ocamllsp')
   end
@@ -15,6 +20,8 @@ if vim.fn.isdirectory(vim.g.merlindir) == 0 then
     end,
   })
 end
+
+vim.g.syntastic_ocaml_checkers = { 'merlin' }
 
 vim.g.neoformat_mld_ocamlformat = {
     exe = 'ocamlformat',

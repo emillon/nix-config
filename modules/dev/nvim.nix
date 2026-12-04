@@ -33,7 +33,6 @@
       ))
       gitsigns-nvim
     ];
-    extraConfig = builtins.readFile ./nvim.vim;
     initLua = builtins.readFile ./nvim.lua;
   };
 }
