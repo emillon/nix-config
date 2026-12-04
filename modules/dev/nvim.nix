@@ -1,7 +1,8 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   programs.neovim = {
     enable = true;
+    withPython3 = lib.mkDefault false;
     withRuby = false;
     vimAlias = true;
     viAlias = true;
